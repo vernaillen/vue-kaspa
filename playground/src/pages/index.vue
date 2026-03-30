@@ -183,7 +183,7 @@ async function handleDisconnect() {
           </div>
           <div class="space-y-1">
             <img
-              src="https://kaspa.org/wp-content/uploads/2024/06/Kaspa-Icon-Full-Color.webp"
+              src="https://kaspa.org/wp-content/uploads/2022/08/kaspa-1920x1280-trello.png"
               alt="Kaspa logo"
               class="rounded border"
               width="120"
