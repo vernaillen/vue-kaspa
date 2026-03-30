@@ -160,6 +160,42 @@ async function handleDisconnect() {
       </CardContent>
     </Card>
 
+    <!-- Cross-origin resource test (issue #16) -->
+    <Card>
+      <CardHeader class="pb-2">
+        <CardTitle class="text-base">Cross-Origin Resource Test (#16)</CardTitle>
+      </CardHeader>
+      <CardContent class="space-y-3">
+        <p class="text-sm text-muted-foreground">
+          These cross-origin images are blocked by <code>require-corp</code> but load fine with <code>credentialless</code>.
+        </p>
+        <div class="flex gap-4">
+          <div class="space-y-1">
+            <img
+              src="https://picsum.photos/200/120"
+              alt="Random image from picsum"
+              class="rounded border"
+              width="200"
+              height="120"
+              @error="(e: Event) => (e.target as HTMLImageElement).alt = '❌ BLOCKED by COEP'"
+            >
+            <span class="text-xs text-muted-foreground">picsum.photos (CDN)</span>
+          </div>
+          <div class="space-y-1">
+            <img
+              src="https://kaspa.org/wp-content/uploads/2024/06/Kaspa-Icon-Full-Color.webp"
+              alt="Kaspa logo"
+              class="rounded border"
+              width="120"
+              height="120"
+              @error="(e: Event) => (e.target as HTMLImageElement).alt = '❌ BLOCKED by COEP'"
+            >
+            <span class="text-xs text-muted-foreground">kaspa.org</span>
+          </div>
+        </div>
+      </CardContent>
+    </Card>
+
     <CodeExample :code="EXAMPLE" title="Plugin setup — useKaspa & useRpc" />
   </div>
 </template>
